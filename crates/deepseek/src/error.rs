@@ -16,21 +16,23 @@ pub enum ErrorType {
 }
 
 #[derive(Debug)]
-pub struct Error {
+pub struct DeepseekError {
     error_type: ErrorType,
     message: String,
 }
 
-impl Error {
+impl DeepseekError {
     pub fn new(error_type: ErrorType, message: String) -> Self {
-        Error {
+        DeepseekError {
             error_type,
             message,
         }
     }
 }
 
-impl Display for Error {
+impl std::error::Error for DeepseekError {}
+
+impl Display for DeepseekError {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(f, "{:?}: {}", self.error_type, self.message)
     }

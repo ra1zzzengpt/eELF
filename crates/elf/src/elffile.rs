@@ -1,7 +1,7 @@
-use crate::core::elf::dynamic_header::DynamicHeader;
-use crate::core::elf::elfheader::ELFHeader;
-use crate::core::elf::elfinfo::ELFInfo;
-use crate::core::elf::program_header::ProgramHeader;
+use crate::dynamic_header::DynamicHeader;
+use crate::elfheader::ELFHeader;
+use crate::elfinfo::ELFInfo;
+use crate::program_header::ProgramHeader;
 
 #[derive(Debug)]
 pub struct ELFFile {

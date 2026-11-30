@@ -1,5 +1,5 @@
-use crate::core::elf::elfmachine::ELFMachine;
-use crate::core::elf::elftype::ELFType;
+use crate::elftype::ELFType;
+use crate::elfmachine::ELFMachine;
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug)]

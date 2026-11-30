@@ -1,5 +1,4 @@
-use crate::core::error::Error;
-use crate::core::error::ErrorType::NetworkError;
+use crate::error::{DeepseekError,ErrorType::NetworkError};
 use serde_json::json;
 
 pub struct DeepSeek {
@@ -16,7 +15,7 @@ impl DeepSeek {
         &self,
         dynamic_dependencies: &Vec<String>,
         os_name: &String,
-    ) -> Result<String, Error> {
+    ) -> Result<String, DeepseekError> {
         let mut message = "distro: ".to_owned() + os_name.as_str() + " libs: ";
         for dependency in dynamic_dependencies {
             message.push_str(dependency);
@@ -27,7 +26,7 @@ impl DeepSeek {
             .timeout(std::time::Duration::from_secs(600))
             .build()
             .map_err(|e| {
-                Error::new(
+                DeepseekError::new(
                     NetworkError,
                     format!("Failed to initialize HTTP client: {e}"),
                 )
@@ -38,22 +37,22 @@ impl DeepSeek {
             .json(&json)
             .timeout(std::time::Duration::from_secs(120))
             .send()
-            .map_err(|e| Error::new(NetworkError, format!("Request failed: {e:#}")))?;
+            .map_err(|e| DeepseekError::new(NetworkError, format!("Request failed: {e:#}")))?;
         let status = response.status();
         let body = response.text().map_err(|e| {
-            Error::new(
+            DeepseekError::new(
                 NetworkError,
                 format!("Failed to read response body (HTTP {status}): {e:?}"),
             )
         })?;
         if !status.is_success() {
-            return Err(Error::new(
+            return Err(DeepseekError::new(
                 NetworkError,
                 format!("DeepSeek returned HTTP {status}: {body}"),
             ));
         }
         let response_body: serde_json::Value = serde_json::from_str(&body).map_err(|e| {
-            Error::new(
+            DeepseekError::new(
                 NetworkError,
                 format!(
                     "Invalid JSON from DeepSeek (HTTP {status}): {e}; response: {}",
@@ -63,7 +62,7 @@ impl DeepSeek {
         })?;
         let output = response_body["output"]
             .as_array()
-            .ok_or_else(|| Error::new(NetworkError, "Missing output array".to_string()))?;
+            .ok_or_else(|| DeepseekError::new(NetworkError, "Missing output array".to_string()))?;
 
         for item in output {
             if item["type"].as_str() != Some("message") {
@@ -80,6 +79,6 @@ impl DeepSeek {
                 }
             }
         }
-        Err(Error::new(NetworkError, "No message found".to_string()))
+        Err(DeepseekError::new(NetworkError, "No message found".to_string()))
     }
 }

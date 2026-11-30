@@ -1,5 +1,5 @@
-use crate::core::error::Error;
-use crate::core::error::ErrorType::UnknownELFClass;
+use crate::error::ELFError;
+use crate::error::ErrorType::UnknownELFClass;
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug, PartialEq)]
@@ -18,11 +18,11 @@ impl Display for ELFClass {
 }
 
 impl ELFClass {
-    pub fn from_byte(byte: &u8) -> Result<Self, Error> {
+    pub fn from_byte(byte: &u8) -> Result<Self, ELFError> {
         match byte {
             0x01 => Ok(ELFClass::Bit32),
             0x02 => Ok(ELFClass::Bit64),
-            _ => Err(Error::new(
+            _ => Err(ELFError::new(
                 UnknownELFClass,
                 format!("unknown class byte: {byte}"),
             )),

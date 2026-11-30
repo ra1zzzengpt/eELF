@@ -1,5 +1,5 @@
-use crate::core::error::Error;
-use crate::core::error::ErrorType::UnknownELFEndianness;
+use crate::error::ELFError;
+use crate::error::ErrorType::UnknownELFEndianness;
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug, PartialEq)]
@@ -18,11 +18,11 @@ impl Display for ELFEndianness {
 }
 
 impl ELFEndianness {
-    pub fn from_byte(byte: &u8) -> Result<Self, Error> {
+    pub fn from_byte(byte: &u8) -> Result<Self, ELFError> {
         match byte {
             0x01 => Ok(ELFEndianness::Little),
             0x02 => Ok(ELFEndianness::Big),
-            _ => Err(Error::new(
+            _ => Err(ELFError::new(
                 UnknownELFEndianness,
                 format!("unknown endianness byte: {byte}"),
             )),

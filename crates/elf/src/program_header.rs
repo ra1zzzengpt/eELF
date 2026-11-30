@@ -1,4 +1,3 @@
-use crate::core::elf::program_header::PType::Unknown;
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug, PartialEq)]
@@ -36,7 +35,7 @@ impl PType {
 
 impl Default for PType {
     fn default() -> Self {
-        Unknown(0)
+        PType::Unknown(0)
     }
 }
 

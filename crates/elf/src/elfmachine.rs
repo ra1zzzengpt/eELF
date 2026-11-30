@@ -1,5 +1,4 @@
-use crate::core::error::Error;
-use crate::core::error::ErrorType::UnknownELFType;
+use crate::error::{ELFError,ErrorType::UnknownELFType};
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug)]
@@ -24,10 +23,10 @@ impl Display for ELFMachine {
 }
 
 impl ELFMachine {
-    pub fn from_bytes(bytes: &[u8]) -> Result<ELFMachine, Error> {
+    pub fn from_bytes(bytes: &[u8]) -> Result<ELFMachine, ELFError> {
         let array: [u8; 2] = bytes
             .try_into()
-            .map_err(|_| Error::new(UnknownELFType, "invalid ELF machine bytes".to_string()))?;
+            .map_err(|_| ELFError::new(UnknownELFType, "invalid ELF machine bytes".to_string()))?;
         let byte = u16::from_le_bytes(array);
         match byte {
             0x03 => Ok(ELFMachine::Intel80386),
@@ -35,7 +34,7 @@ impl ELFMachine {
             0x3E => Ok(ELFMachine::AMDx86_64),
             0xB7 => Ok(ELFMachine::AArch64),
             0xF3 => Ok(ELFMachine::RISCV),
-            _ => Err(Error::new(
+            _ => Err(ELFError::new(
                 UnknownELFType,
                 format!("unknown ELF type: {byte}"),
             )),

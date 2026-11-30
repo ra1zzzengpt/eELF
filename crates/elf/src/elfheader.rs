@@ -1,4 +1,4 @@
-use crate::core::elf::elfidentity::ELFIdentity;
+use crate::elfidentity::ELFIdentity;
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug)]

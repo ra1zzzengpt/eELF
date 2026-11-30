@@ -1,4 +1,4 @@
-use crate::core::elf::dynamic_header::DynamicType::Unknown;
+use crate::dynamic_header::DynamicType::Unknown;
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug, PartialEq)]

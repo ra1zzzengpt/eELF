@@ -1,6 +1,6 @@
-use crate::core::elf::elfclass::ELFClass;
-use crate::core::elf::elfendianness::ELFEndianness;
-use crate::core::error::{Error, ErrorType};
+use crate::error::{ELFError, ErrorType};
+use crate::elfclass::ELFClass;
+use crate::elfendianness::ELFEndianness;
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug)]
@@ -15,9 +15,9 @@ pub struct ELFIdentity {
 }
 
 impl ELFIdentity {
-    pub fn identity(bytes: &[u8]) -> Result<(), Error> {
+    pub fn identity(bytes: &[u8]) -> Result<(), ELFError> {
         let ident_bytes: [u8; 4] = bytes.try_into().map_err(|_| {
-            Error::new(
+            ELFError::new(
                 ErrorType::ReadFailed,
                 "can't read 4 header bytes".to_string(),
             )
@@ -29,7 +29,7 @@ impl ELFIdentity {
         {
             return Ok(());
         }
-        Err(Error::new(
+        Err(ELFError::new(
             ErrorType::NotELFFile,
             "file is not elf.".to_string(),
         ))

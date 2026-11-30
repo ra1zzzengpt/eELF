@@ -1,5 +1,4 @@
-use crate::core::error::Error;
-use crate::core::error::ErrorType::UnknownELFType;
+use crate::error::{ELFError,ErrorType::UnknownELFType};
 use std::fmt::{Display, Formatter};
 
 #[derive(Debug)]
@@ -22,14 +21,14 @@ impl Display for ELFType {
 }
 
 impl ELFType {
-    pub fn from_bytes(bytes: [u8; 2]) -> Result<Self, Error> {
+    pub fn from_bytes(bytes: [u8; 2]) -> Result<Self, ELFError> {
         let byte = u16::from_le_bytes(bytes);
         match byte {
             0x01 => Ok(ELFType::EtRel),
             0x02 => Ok(ELFType::EtExec),
             0x03 => Ok(ELFType::EtDyn),
             0x04 => Ok(ELFType::EtCore),
-            _ => Err(Error::new(
+            _ => Err(ELFError::new(
                 UnknownELFType,
                 format!("unknown ELF type: {byte}"),
             )),
