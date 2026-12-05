@@ -35,7 +35,7 @@ impl DeepSeek {
             .post(&self.url)
             .bearer_auth(&self.token)
             .json(&json)
-            .timeout(std::time::Duration::from_secs(120))
+            .timeout(std::time::Duration::from_secs(600))
             .send()
             .map_err(|e| DeepseekError::new(NetworkError, format!("Request failed: {e:#}")))?;
         let status = response.status();
